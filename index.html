@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Artify</title><meta name="robots" content="noindex"><meta name="theme-color" content="#f3ebe4"><meta name="apple-mobile-web-app-title" content="Artify">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';img-src 'self';manifest-src 'self';worker-src 'self';connect-src 'self';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer"><title>Artify</title><meta name="robots" content="noindex"><meta name="theme-color" content="#f3ebe4"><meta name="apple-mobile-web-app-title" content="Artify">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3ebe4;color:#2b1a10;font:17px/1.45 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px)}
@@ -12,21 +12,6 @@ textarea{width:100%;height:90px;font:12px monospace;border:1px solid #d9c2b1;bor
 <section class="c" id="instalar" hidden><h2>Instala la app</h2><ol><li>En Safari, toca los tres puntos (•••) y «Compartir».</li><li>Toca «Ver más» y «Añadir a pantalla de inicio».</li><li>Abre Artify desde su icono.</li></ol></section>
 <a class="b" id="panel" href="https://claude.ai/artifact/KSerQQyXkUddaCKXWeyjV9">Abrir mi panel</a>
 <section class="c" id="activar" hidden><h2>Avisos</h2><p id="msg">Actívalos para enterarte de los pedidos, las ideas y los vídeos.</p><button class="b" id="on">Activar avisos</button></section>
-<section class="c" id="codigo" hidden><h2>Falta un paso</h2><p>Copia este código y pégalo en Claude Code en tu Mac. Solo sirve para mandarte avisos.</p><textarea id="t" readonly></textarea><button class="b" id="copiar">Copiar código</button><button class="b s" id="listo">Ya lo he pegado</button></section>
+<section class="c" id="codigo" hidden><h2>Falta un paso</h2><p>Copia el código, abre tu panel y pégalo en «Avisos en tu iPhone».</p><textarea id="t" readonly></textarea><button class="b" id="copiar">Copiar código y abrir mi panel</button><button class="b s" id="listo">Ya lo he pegado</button></section>
 <section class="c" id="avisos"><h2>Últimos avisos</h2><div id="lista"></div></section>
-</main><script>
-const $=i=>document.getElementById(i),CLAVE='BOn7rlBkHERx5MlK9CL4lVIWTnmZmrXmZ0dHOV8oI0Ue4Jz9iZBO-2p96FGqlfqIbZjFm-JxeUdK6KmNP865OMI';
-const instalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
-function enseñar(sub){const c=JSON.stringify(sub);$('t').value=c;$('activar').hidden=true;$('codigo').hidden=localStorage.pegado===sub.endpoint;
-  $('listo').onclick=()=>{localStorage.pegado=sub.endpoint;$('codigo').hidden=true}}
-async function pintar(){let a=[];try{a=await new Promise((ok,mal)=>{const r=indexedDB.open('artify',1);r.onupgradeneeded=()=>r.result.createObjectStore('avisos',{autoIncrement:true});r.onerror=()=>mal();r.onsuccess=()=>{const q=r.result.transaction('avisos').objectStore('avisos').getAll();q.onsuccess=()=>{r.result.close();ok(q.result)}}})}catch{}
-  const l=$('lista');l.replaceChildren();if(!a.length){l.textContent='Todavía no hay ninguno.';return}
-  a.reverse().forEach(x=>{const d=document.createElement('div'),s=document.createElement('small');d.textContent=x.texto?x.titulo+' · '+x.texto:x.titulo;s.textContent=new Date(x.cuando).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});d.append(s);l.append(d)})}
-$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('t').value);$('copiar').textContent='Copiado'}catch{$('t').select()}};
-$('on').onclick=async()=>{try{if(await Notification.requestPermission()!=='granted'){$('msg').textContent='Los avisos están bloqueados. Actívalos en Ajustes, Notificaciones, Artify.';return}
-  const r=await navigator.serviceWorker.ready;enseñar((await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(CLAVE)})).toJSON())}catch(e){$('msg').textContent='No se han podido activar: '+e.message}};
-(async()=>{pintar();document.addEventListener('visibilitychange',()=>document.hidden||pintar());$('instalar').hidden=instalada;
-  if(!('serviceWorker'in navigator))return;const r=await navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('message',pintar);
-  if(!instalada||!('PushManager'in window))return;const s=await r.pushManager.getSubscription();s?enseñar(s.toJSON()):$('activar').hidden=false})();
-</script></body></html>
+</main><script src="app.js"></script></body></html>
