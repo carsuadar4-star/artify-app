@@ -1,17 +1,14 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';img-src 'self';manifest-src 'self';worker-src 'self';connect-src 'self';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer"><title>Artify</title><meta name="robots" content="noindex"><meta name="theme-color" content="#f3ebe4"><meta name="apple-mobile-web-app-title" content="Artify">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' blob:;style-src 'unsafe-inline';img-src 'self' data:;media-src https://yigklnhwpwwujkvfzict.supabase.co;manifest-src 'self';worker-src 'self';connect-src 'self' https://yigklnhwpwwujkvfzict.supabase.co;base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer"><title>Artify</title><meta name="robots" content="noindex"><meta name="theme-color" content="#f3ebe4"><meta name="apple-mobile-web-app-title" content="Artify">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3ebe4;color:#2b1a10;font:17px/1.45 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px)}
-main{max-width:480px;margin:auto}img{height:76px;display:block;margin:0 auto 24px}
-.b{display:block;width:100%;padding:18px;border:0;border-radius:16px;background:#91512e;color:#fff;font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;margin-bottom:12px}
-.b.s{background:#ecd9ca;color:#6d3a1f}.c{background:#fff;border-radius:16px;padding:18px;margin:16px 0}h2{font-size:18px;margin:0 0 8px}p{margin:0 0 12px}ol{margin:0;padding-left:22px}
-li{margin:6px 0}#lista div{padding:12px 0;border-top:1px solid #ecd9ca}#lista div:first-child{border:0}small{color:#6d5646;display:block}[hidden]{display:none!important}
-textarea{width:100%;height:90px;font:12px monospace;border:1px solid #d9c2b1;border-radius:10px;padding:8px;margin-bottom:12px}
-</style></head><body><main><img src="logo.png" alt="Artify">
-<section class="c" id="instalar" hidden><h2>Instala la app</h2><ol><li>En Safari, toca los tres puntos (•••) y «Compartir».</li><li>Toca «Ver más» y «Añadir a pantalla de inicio».</li><li>Abre Artify desde su icono.</li></ol></section>
-<a class="b" id="panel" href="https://claude.ai/artifact/KSerQQyXkUddaCKXWeyjV9">Abrir mi panel</a>
-<section class="c" id="activar" hidden><h2>Avisos</h2><p id="msg">Actívalos para enterarte de los pedidos, las ideas y los vídeos.</p><button class="b" id="on">Activar avisos</button></section>
-<section class="c" id="codigo" hidden><h2>Falta un paso</h2><p>Copia el código, abre tu panel y pégalo en «Avisos en tu iPhone».</p><textarea id="t" readonly></textarea><button class="b" id="copiar">Copiar código y abrir mi panel</button><button class="b s" id="listo">Ya lo he pegado</button></section>
-<section class="c" id="avisos"><h2>Últimos avisos</h2><div id="lista"></div></section>
+<style id="estilo">
+*{box-sizing:border-box}body{margin:0;background:#f3ebe4;color:#2b1a10;font:17px/1.45 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 48px) 20px calc(env(safe-area-inset-bottom) + 24px)}
+main{max-width:420px;margin:auto}img{height:84px;display:block;margin:0 auto 32px}form,section{background:#fff;border-radius:20px;padding:20px;margin-bottom:16px}
+label,h2{display:block;font-size:17px;font-weight:600;margin:0 0 8px}input{width:100%;font:inherit;padding:14px;border:1.5px solid #d9c2b1;border-radius:12px;background:#f7f1ec;color:inherit;margin-bottom:12px}
+button{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:#91512e;color:#fff;font:600 17px/1.2 -apple-system,system-ui,sans-serif}button:disabled{opacity:.6}:focus-visible{outline:3px solid #6d3a1f;outline-offset:2px}
+#msg{margin:0 0 12px;color:#6d3a1f;font-weight:600}#msg:empty{display:none}#espera{text-align:center;color:#6d5646}ol{margin:0;padding-left:22px}li{margin:6px 0}[hidden]{display:none!important}
+</style></head><body><main><img src="logo.png" alt="Artify"><p id="espera" role="status">Abriendo…</p><p id="msg" role="alert"></p>
+<button id="sin" hidden>Volver a probar</button>
+<form id="entrar" hidden><label for="clave">Tu contraseña</label><input id="clave" type="password" autocomplete="current-password" required><button id="b">Entrar</button></form>
+<section id="instalar" hidden><h2>Instala la app</h2><ol><li>En Safari, toca los tres puntos (•••) y «Compartir».</li><li>Toca «Ver más» y «Añadir a pantalla de inicio».</li><li>Abre Artify desde su icono.</li></ol></section>
 </main><script src="app.js"></script></body></html>
